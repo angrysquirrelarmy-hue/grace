@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grace — Christian Guide for ChatGPT</title>
+<meta name="description" content="Download Grace, a free ChatGPT plugin for studying Scripture in context, and add it to ChatGPT in about two minutes.">
+<meta property="og:title" content="Grace — Christian Guide for ChatGPT">
+<meta property="og:description" content="A free ChatGPT plugin for studying Scripture in context. Download it and add it to ChatGPT in about two minutes.">
+<meta property="og:image" content="grace-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="grace-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+/* Layout: one navy opening band taken from the logo, then a single wool-coloured reading column where the install steps run down a gold thread. */
+:root {
+  --navy: #0b1452;
+  --navy-deep: #070d3a;
+  --navy-soft: #1b2670;
+  --gold: #ffc40c;
+  --gold-ink: #7a5a00;
+  --wool: #fdf4e3;
+  --wool-shade: #f3e6cb;
+  --ink: #141a44;
+  --ink-soft: #4a5078;
+  --on-navy-soft: #c5cbf0;
+  --display: "Young Serif", Georgia, "Times New Roman", serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --measure: 40rem;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--wool);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Opening band */
+.top { background: var(--navy); color: var(--wool); }
+.top .wrap { padding-block: 3rem 3.5rem; display: grid; gap: 1.75rem; }
+.brand { display: flex; align-items: center; gap: 1.25rem; }
+.brand img { width: 6.5rem; height: 6.5rem; border-radius: 1.4rem; border: 2px solid var(--navy-soft); flex: none; }
+.brand-kicker { font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); line-height: 1.05; }
+.lede { font-size: 1.1875rem; color: var(--on-navy-soft); max-width: 34rem; }
+.cta { display: grid; gap: .75rem; justify-items: start; }
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--gold); color: var(--navy-deep);
+  font: 700 1.125rem/1 var(--body);
+  padding: 1.05rem 1.6rem; border-radius: 999px; text-decoration: none;
+  transition: transform .12s ease, background-color .12s ease;
+}
+.btn:hover { background: #ffd447; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.facts { font-size: .9375rem; color: var(--on-navy-soft); }
+.facts b { color: var(--wool); font-weight: 600; }
+
+/* Reading column */
+main .wrap { padding-block: 3.5rem; display: grid; gap: 4rem; }
+section { display: grid; gap: 1.5rem; }
+h2 { font-size: clamp(1.625rem, 5vw, 2.125rem); line-height: 1.15; }
+.intro { color: var(--ink-soft); }
+
+/* Steps on a gold thread */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 2rem; position: relative; }
+.steps::before { content: ""; position: absolute; left: 1.2rem; top: 1.25rem; bottom: 1.25rem; width: 2px; background: var(--gold); }
+.steps li { counter-increment: step; position: relative; padding-left: 3.75rem; display: grid; gap: .4rem; min-width: 0; }
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: -.15rem;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--navy); color: var(--gold);
+  font: 400 1.125rem/2.5rem var(--display); text-align: center;
+}
+.steps h3 { font-size: 1.25rem; line-height: 1.3; }
+.steps p { color: var(--ink-soft); }
+.steps strong, .notes strong { color: var(--ink); font-weight: 600; }
+.ui { font-weight: 600; color: var(--ink); background: var(--wool-shade); padding: .08em .4em; border-radius: .3em; white-space: nowrap; }
+.steps a, .notes a, footer a { text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Prompts */
+.prompts { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.prompts li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--navy); color: var(--wool); border-radius: 1rem; padding: .9rem 1rem .9rem 1.25rem; }
+.prompts span { min-width: 0; font-weight: 500; }
+.copy {
+  flex: none; font: 600 .875rem/1 var(--body);
+  color: var(--navy-deep); background: var(--gold);
+  border: 0; border-radius: 999px; padding: .6rem .95rem; cursor: pointer; min-width: 4.6rem;
+}
+.copy:hover { background: #ffd447; }
+
+/* Notes */
+.notes { display: grid; gap: 1.5rem; }
+.notes div { display: grid; gap: .3rem; border-top: 2px solid var(--wool-shade); padding-top: 1.25rem; }
+.notes h3 { font-family: var(--body); font-weight: 700; font-size: 1.0625rem; }
+.notes p { color: var(--ink-soft); }
+
+footer { background: var(--navy-deep); color: var(--on-navy-soft); font-size: .9375rem; }
+footer .wrap { padding-block: 2rem; display: grid; gap: .5rem; }
+
+@media (max-width: 420px) {
+  .brand img { width: 5rem; height: 5rem; border-radius: 1.1rem; }
+  .prompts li { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img src="grace-512.png" alt="Grace logo: a lamb resting beneath a gold cross" width="512" height="512">
+      <div>
+        <p class="brand-kicker">Plugin for ChatGPT</p>
+        <h1>Grace</h1>
+      </div>
+    </div>
+    <p class="lede">A Christian guide that studies Scripture with you in context. Ask about a hard verse, the gospel of Jesus Christ, or words for prayer, and Grace reads the whole chapter before it answers.</p>
+    <div class="cta">
+      <a class="btn" href="Grace_Public_Draft_1.0.1.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></svg>
+        Download Grace
+      </a>
+      <p class="facts"><b>Free</b>, with no purchases · Version 1.0.1 · ZIP file, 1 MB</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section aria-labelledby="install">
+      <h2 id="install">Add Grace to ChatGPT</h2>
+      <p class="intro">It takes about two minutes. Use a computer for these steps, because the file is added through the ChatGPT website.</p>
+      <ol class="steps">
+        <li>
+          <h3>Download the file</h3>
+          <p>Select <a href="Grace_Public_Draft_1.0.1.zip" download>Download Grace</a>. Your browser saves <strong>Grace_Public_Draft_1.0.1.zip</strong> to your Downloads folder. Leave it zipped. ChatGPT needs the ZIP file exactly as it is.</p>
+        </li>
+        <li>
+          <h3>Open Plugins in ChatGPT</h3>
+          <p>Go to <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">chatgpt.com/plugins</a> and sign in. You can also select <span class="ui">Plugins</span> in the ChatGPT sidebar.</p>
+        </li>
+        <li>
+          <h3>Add the ZIP file</h3>
+          <p>Select <span class="ui">Add ZIP file</span>, then choose <strong>Grace_Public_Draft_1.0.1.zip</strong> from your Downloads folder.</p>
+        </li>
+        <li>
+          <h3>Install</h3>
+          <p>ChatGPT shows a card for <strong>Grace — Christian Guide</strong>. Select <span class="ui">Install</span>. Grace asks for no sign-in and connects to no other apps or accounts.</p>
+        </li>
+        <li>
+          <h3>Call on Grace in a new chat</h3>
+          <p>Start a new chat, type <span class="ui">@</span> and choose <strong>Grace</strong>, then ask your question. Grace only answers when you call on it by name, so your other chats stay as they were.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="ask">
+      <h2 id="ask">Things to ask first</h2>
+      <ul class="prompts">
+        <li><span>Grace, what does Philippians 4:13 mean in light of the whole chapter?</span><button class="copy" type="button">Copy</button></li>
+        <li><span>Grace, what does Scripture say about worry?</span><button class="copy" type="button">Copy</button></li>
+        <li><span>Grace, help me write a prayer for forgiveness.</span><button class="copy" type="button">Copy</button></li>
+        <li><span>Grace, help me understand the gospel of Jesus Christ.</span><button class="copy" type="button">Copy</button></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="know">
+      <h2 id="know">Good to know</h2>
+      <div class="notes">
+        <div>
+          <h3>If you can't find “Add ZIP file”</h3>
+          <p>Make sure you are on the ChatGPT website in a computer browser, not the phone app. ChatGPT shows this option to some accounts and not others. On a work or school account, an administrator may need to add Grace for you or give you permission to upload plugins.</p>
+        </div>
+        <div>
+          <h3>Getting new versions</h3>
+          <p>A plugin added from a ZIP file does not update itself. When a new version is posted here, download it and add it the same way.</p>
+        </div>
+        <div>
+          <h3>What is inside the file</h3>
+          <p>Grace is a set of written instructions for ChatGPT plus its logo. It contains no program that runs on your computer, and it connects to no outside service.</p>
+        </div>
+        <div>
+          <h3>Grace is an AI guide</h3>
+          <p>Grace is not a pastor and does not speak for God. It points you to Scripture and encourages you to talk with a local pastor when you need personal care. In an emergency, contact your local emergency services first.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Grace — Christian Guide, version 1.0.1. Made by Nick Marzofka.</p>
+    <p>An independent plugin. Not made or endorsed by OpenAI. ChatGPT is a trademark of OpenAI.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = btn.previousElementSibling.textContent;
+    var done = function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    };
+    var fallback = function () {
+      var range = document.createRange();
+      range.selectNodeContents(btn.previousElementSibling);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+});
+</script>
+</body>
+</html>
